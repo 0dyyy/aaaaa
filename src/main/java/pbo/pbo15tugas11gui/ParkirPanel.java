@@ -19,12 +19,33 @@ public class ParkirPanel extends javax.swing.JPanel {
     public ParkirPanel() {
         initComponents();
         BtnAdd1.addActionListener(e -> openAddDialog());
+        PilihJenis.addActionListener(e -> updateFiturLabel());
         jButton1.addActionListener(e -> tambahKendaraan());
         jButton2.addActionListener(e -> jDialog1.dispose());
+        updateFiturLabel();
     }
 
     public void setDataPegawai(ArrayOfPegawai dataPegawai) {
         this.dataPegawai = dataPegawai;
+    }
+
+    private void updateFiturLabel() {
+        String jenis = String.valueOf(PilihJenis.getSelectedItem());
+        switch (jenis) {
+            case "Mobil":
+                LblFitur.setText("Jumlah pintu:");
+                break;
+            case "Motor":
+                LblFitur.setText("Kapasitas cc:");
+                break;
+            case "Truk":
+                LblFitur.setText("Total beban (kg):");
+                break;
+        }
+        if (jDialog1.isVisible()) {
+            jDialog1.pack();
+        }
+        FldFitur.setText("");
     }
 
     private void openAddDialog() {
@@ -34,11 +55,16 @@ public class ParkirPanel extends javax.swing.JPanel {
         }
 
         PilihJenis.setSelectedIndex(0);
+        updateFiturLabel();
         FldNopol.setText("");
         FldFitur.setText("");
         buttonGroup1.clearSelection();
         FldNip.setText("");
         FldNip.setEditable(false);
+        FldNama.setText("");
+        FldNama.setEditable(false);
+        FldAlamat.setText("");
+        FldAlamat.setEditable(false);
         FldInHr.setText("");
         FldInMn.setText("");
         FldInSc.setText("");
@@ -89,6 +115,9 @@ public class ParkirPanel extends javax.swing.JPanel {
             int outSc = FormatUtil.parseRange(FldOutSc.getText(), "Detik Keluar", 0, 59);
 
             Person person = null;
+            String namaUmum = null;
+            String alamatUmum = null;
+
             if (BtnPegawai.isSelected()) {
                 String nip = FldNip.getText().trim();
                 if (nip.isEmpty()) {
@@ -100,20 +129,19 @@ public class ParkirPanel extends javax.swing.JPanel {
                 if (person != null) {
                     JOptionPane.showMessageDialog(jDialog1, "Pegawai ditemukan: " + person.getNama(), "Info", JOptionPane.INFORMATION_MESSAGE);
                 } else {
-                    JOptionPane.showMessageDialog(jDialog1, "NIP tidak ditemukan! Data pemilik diisi manual.", "Info", JOptionPane.WARNING_MESSAGE);
-                }
-            }
-
-            String namaUmum = null;
-            String alamatUmum = null;
-            if (person == null) {
-                namaUmum = FormatUtil.promptNonEmpty(jDialog1, "Data Pemilik", "Masukkan nama:");
-                if (namaUmum == null) {
+                    JOptionPane.showMessageDialog(jDialog1, "NIP tidak ditemukan! Silakan isi Nama & Alamat pemilik pada kolom Umum.", "Info", JOptionPane.WARNING_MESSAGE);
+                    BtnUmum.setSelected(true);
+                    FldNip.setText("");
+                    FldNip.setEditable(false);
+                    FldNama.setEditable(true);
+                    FldAlamat.setEditable(true);
                     return;
                 }
-                alamatUmum = FormatUtil.promptNonEmpty(jDialog1, "Data Pemilik", "Masukkan alamat:");
-                if (alamatUmum == null) {
-                    return;
+            } else {
+                namaUmum = FldNama.getText().trim();
+                alamatUmum = FldAlamat.getText().trim();
+                if (namaUmum.isEmpty() || alamatUmum.isEmpty()) {
+                    throw new IllegalArgumentException("Nama pemilik dan alamat pemilik tidak boleh kosong!");
                 }
             }
 
@@ -326,77 +354,84 @@ public class ParkirPanel extends javax.swing.JPanel {
         jDialog1Layout.setHorizontalGroup(
             jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jDialog1Layout.createSequentialGroup()
-                .addGap(12, 12, 12)
-                .addComponent(jButton2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jButton1)
-                .addGap(12, 12, 12))
-            .addGroup(jDialog1Layout.createSequentialGroup()
-                .addGap(25, 25, 25)
                 .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(jDialog1Layout.createSequentialGroup()
-                            .addGap(24, 24, 24)
-                            .addComponent(LblDtg))
-                        .addGroup(jDialog1Layout.createSequentialGroup()
-                            .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(LblInMn)
-                                .addComponent(LblInHr)
-                                .addComponent(LblInSc))
-                            .addGap(18, 18, 18)
-                            .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(FldInSc, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(FldInHr, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(FldInMn, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jDialog1Layout.createSequentialGroup()
-                        .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jDialog1Layout.createSequentialGroup()
-                                .addComponent(LblJenis)
-                                .addGap(18, 18, 18)
-                                .addComponent(PilihJenis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(25, 25, 25)
+                        .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(jDialog1Layout.createSequentialGroup()
+                                    .addGap(24, 24, 24)
+                                    .addComponent(LblDtg))
+                                .addGroup(jDialog1Layout.createSequentialGroup()
+                                    .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(LblInMn)
+                                        .addComponent(LblInHr)
+                                        .addComponent(LblInSc))
+                                    .addGap(18, 18, 18)
+                                    .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(FldInSc, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(FldInHr, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(FldInMn, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))))
                             .addGroup(jDialog1Layout.createSequentialGroup()
                                 .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(LblNopol)
-                                    .addComponent(LblFitur))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                    .addGroup(jDialog1Layout.createSequentialGroup()
+                                        .addComponent(LblJenis)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(PilihJenis, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(jDialog1Layout.createSequentialGroup()
+                                        .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(LblNopol)
+                                            .addComponent(LblFitur))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(FldFitur, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(FldNopol, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGap(26, 26, 26)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jDialog1Layout.createSequentialGroup()
                                 .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(FldFitur, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(FldNopol, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                        .addGap(26, 26, 26)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
-                .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(BtnPegawai)
-                    .addComponent(BtnUmum))
-                .addGap(12, 12, 12)
-                .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jDialog1Layout.createSequentialGroup()
-                        .addComponent(LblAlamat)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(FldAlamat, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addGroup(jDialog1Layout.createSequentialGroup()
-                            .addComponent(LblNip)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(FldNip, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(jDialog1Layout.createSequentialGroup()
-                            .addComponent(LblNama)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                            .addComponent(FldNama, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jDialog1Layout.createSequentialGroup()
-                        .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(LblOutHr)
-                            .addComponent(LblOutMn)
-                            .addComponent(LblOutSc))
-                        .addGap(18, 18, 18)
-                        .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(FldOutHr, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(FldOutMn, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(FldOutSc, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addGroup(jDialog1Layout.createSequentialGroup()
+                                        .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(LblOutHr)
+                                            .addComponent(LblOutMn)
+                                            .addComponent(LblOutSc))
+                                        .addGap(18, 18, 18)
+                                        .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(FldOutHr, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(FldOutMn, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(FldOutSc, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addGroup(jDialog1Layout.createSequentialGroup()
+                                        .addGap(12, 12, 12)
+                                        .addComponent(LblPlg)))
+                                .addGap(24, 24, 24))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jDialog1Layout.createSequentialGroup()
+                                .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(BtnPegawai)
+                                    .addComponent(BtnUmum))
+                                .addGap(12, 12, 12)
+                                .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(jDialog1Layout.createSequentialGroup()
+                                        .addComponent(LblAlamat)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(FldAlamat, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                        .addGroup(jDialog1Layout.createSequentialGroup()
+                                            .addComponent(LblNip)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(FldNip, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGroup(jDialog1Layout.createSequentialGroup()
+                                            .addComponent(LblNama)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                            .addComponent(FldNama, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))))))
                     .addGroup(jDialog1Layout.createSequentialGroup()
                         .addGap(12, 12, 12)
-                        .addComponent(LblPlg))))
+                        .addComponent(jButton2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jButton1)))
+                .addGap(12, 12, 12))
         );
         jDialog1Layout.setVerticalGroup(
             jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -505,10 +540,16 @@ public class ParkirPanel extends javax.swing.JPanel {
     private void BtnUmumActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnUmumActionPerformed
         FldNip.setText("");
         FldNip.setEditable(false);
+        FldNama.setEditable(true);
+        FldAlamat.setEditable(true);
     }//GEN-LAST:event_BtnUmumActionPerformed
 
     private void BtnPegawaiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPegawaiActionPerformed
         FldNip.setEditable(true);
+        FldNama.setText("");
+        FldNama.setEditable(false);
+        FldAlamat.setText("");
+        FldAlamat.setEditable(false);
     }//GEN-LAST:event_BtnPegawaiActionPerformed
 
 

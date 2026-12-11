@@ -8,8 +8,6 @@ package pbo.pbo15tugas11gui;
  *
  * @author radit
  */
-import java.awt.Component;
-import javax.swing.JOptionPane;
 
 public class FormatUtil {
 
@@ -41,18 +39,5 @@ public class FormatUtil {
                     fieldName + " harus antara " + min + " - " + max + "!");
         }
         return val;
-    }
-
-    public static String promptNonEmpty(Component parent, String title, String message) {
-        while (true) {
-            String input = JOptionPane.showInputDialog(parent, message, title, JOptionPane.QUESTION_MESSAGE);
-            if (input == null) {
-                return null;
-            }
-            if (!input.trim().isEmpty()) {
-                return input.trim();
-            }
-            JOptionPane.showMessageDialog(parent, "Input tidak boleh kosong!", "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
-        }
     }
 }

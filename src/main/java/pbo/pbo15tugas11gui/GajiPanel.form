@@ -405,7 +405,7 @@
                   <Group type="102" attributes="0">
                       <Component id="LblMin" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="46" max="-2" attributes="0"/>
-                      <Component id="FldMin" min="-2" max="-2" attributes="0"/>
+                      <Component id="FldMin" min="-2" pref="65" max="-2" attributes="0"/>
                       <EmptySpace max="32767" attributes="0"/>
                       <Component id="BtnAdd1" min="-2" max="-2" attributes="0"/>
                   </Group>
@@ -416,10 +416,10 @@
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="FldMax" min="-2" max="-2" attributes="0"/>
+                          <Component id="FldMax" min="-2" pref="65" max="-2" attributes="0"/>
                           <Group type="102" attributes="0">
-                              <Component id="FldRata" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace pref="71" max="32767" attributes="0"/>
+                              <Component id="FldRata" min="-2" pref="65" max="-2" attributes="0"/>
+                              <EmptySpace pref="74" max="32767" attributes="0"/>
                               <Component id="LblSort" min="-2" max="-2" attributes="0"/>
                           </Group>
                       </Group>
@@ -535,6 +535,9 @@
       <Properties>
         <Property name="editable" type="boolean" value="false"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="FldMinActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JLabel" name="LblSort">
       <Properties>
