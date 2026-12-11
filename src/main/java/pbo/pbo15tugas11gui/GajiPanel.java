@@ -16,8 +16,47 @@ public class GajiPanel extends javax.swing.JPanel {
     /**
      * Creates new form GajiPanel
      */
+    private final ArrayOfPegawai dataPegawai = new ArrayOfPegawai(100);
+    
     public GajiPanel() {
         initComponents();
+        PilihSort.addActionListener(e -> {
+            boolean ascending = "Ascending".equals(PilihSort.getSelectedItem());
+            dataPegawai.urutkanGaji(ascending);
+            refreshOutput();
+        });
+    }
+    
+    public ArrayOfPegawai getDataPegawai() {
+        return dataPegawai;
+    }
+
+    private void clearDialogFields() {
+        FldNip.setText("");
+        FldNama.setText("");
+        FldAlmt.setText("");
+        PilihGol.setSelectedIndex(0);
+        FldInHr.setText("");
+        FldInMn.setText("");
+        FldInSc.setText("");
+        FldOutHr.setText("");
+        FldOutMn.setText("");
+        FldOutSc.setText("");
+        PilihMethod.setSelectedIndex(0);
+    }
+
+    private void refreshOutput() {
+        AreaOut.setText(dataPegawai.getLaporanString());
+
+        if (dataPegawai.getJumlahPegawai() == 0) {
+            FldRata.setText("");
+            FldMax.setText("");
+            FldMin.setText("");
+        } else {
+            FldRata.setText("Rp" + FormatUtil.formatRibuan(dataPegawai.getRataRataGaji()));
+            FldMax.setText("Rp" + FormatUtil.formatRibuan(dataPegawai.getPegawaiMaxGaji().getGatot()));
+            FldMin.setText("Rp" + FormatUtil.formatRibuan(dataPegawai.getPegawaiMinGaji().getGatot()));
+        }
     }
 
     /**
@@ -136,7 +175,7 @@ public class GajiPanel extends javax.swing.JPanel {
 
         LblMthd.setText("Method:");
 
-        PilihMethod.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Constructor", "Set Attribute", "Set Class", "Input Dalam" }));
+        PilihMethod.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Constructor", "Set Attribute", "Set Class" }));
         PilihMethod.addActionListener(this::PilihMethodActionPerformed);
 
         PilihGol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "1", "2", "3", "4" }));
@@ -367,15 +406,105 @@ public class GajiPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnAdd1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAdd1ActionPerformed
-        JOptionPane.showInputDialog(this, "Hello", "Title");        // TODO add your handling code here:
+        if (dataPegawai.getJumlahPegawai() >= dataPegawai.getKapasitas()) {
+            JOptionPane.showMessageDialog(this, "Kapasitas penyimpanan pegawai sudah penuh!", "Penuh", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        clearDialogFields();
+        jDialog1.pack();
+        jDialog1.setLocationRelativeTo(this);
+        jDialog1.setVisible(true);
     }//GEN-LAST:event_BtnAdd1ActionPerformed
 
     private void BtnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCancelActionPerformed
-        // TODO add your handling code here:
+        jDialog1.dispose();
     }//GEN-LAST:event_BtnCancelActionPerformed
 
     private void BtnAdd2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAdd2ActionPerformed
-        // TODO add your handling code here:
+        String method = String.valueOf(PilihMethod.getSelectedItem());
+        Pegawai pegawai = null;
+
+        try {
+            if ("Input Dalam".equals(method)) {
+                pegawai = new Pegawai();
+                if (!pegawai.inputClassGUI(jDialog1)) return;
+
+                Waktu dtg = new Waktu();
+                if (!dtg.inputGUI(jDialog1, "Waktu Datang")) return;
+
+                Waktu plg = new Waktu();
+                if (!plg.inputGUI(jDialog1, "Waktu Pulang")) return;
+
+                pegawai.setDtg(dtg);
+                pegawai.setPlg(plg);
+            } else {
+                String nip = FldNip.getText().trim();
+                String nama = FldNama.getText().trim();
+                String alamat = FldAlmt.getText().trim();
+
+                if (nip.isEmpty() || nama.isEmpty() || alamat.isEmpty()) {
+                    throw new IllegalArgumentException("NIP, Nama, dan Alamat tidak boleh kosong!");
+                }
+
+                int gol = Integer.parseInt(String.valueOf(PilihGol.getSelectedItem()));
+                int inHr = FormatUtil.parseRange(FldInHr.getText(), "Jam Datang", 0, 23);
+                int inMn = FormatUtil.parseRange(FldInMn.getText(), "Menit Datang", 0, 59);
+                int inSc = FormatUtil.parseRange(FldInSc.getText(), "Detik Datang", 0, 59);
+
+                int outHr = FormatUtil.parseRange(FldOutHr.getText(), "Jam Pulang", 0, 23);
+                int outMn = FormatUtil.parseRange(FldOutMn.getText(), "Menit Pulang", 0, 59);
+                int outSc = FormatUtil.parseRange(FldOutSc.getText(), "Detik Pulang", 0, 59);
+
+                switch (method) {
+                    case "Constructor":
+                        Waktu dtgC = new Waktu(inHr, inMn, inSc);
+                        Waktu plgC = new Waktu(outHr, outMn, outSc);
+                        pegawai = new Pegawai(nama, alamat, nip, gol, dtgC, plgC);
+                        break;
+
+                    case "Set Attribute":
+                        pegawai = new Pegawai();
+                        pegawai.setNip(nip);
+                        pegawai.setNama(nama);
+                        pegawai.setAlamat(alamat);
+                        pegawai.setGol(gol);
+
+                        Waktu dtgS = new Waktu();
+                        dtgS.setJam(inHr);
+                        dtgS.setMenit(inMn);
+                        dtgS.setDetik(inSc);
+
+                        Waktu plgS = new Waktu();
+                        plgS.setJam(outHr);
+                        plgS.setMenit(outMn);
+                        plgS.setDetik(outSc);
+
+                        pegawai.setDtg(dtgS);
+                        pegawai.setPlg(plgS);
+                        break;
+
+                    case "Set Class":
+                        Waktu dtgSC = new Waktu();
+                        dtgSC.setWaktu(inHr, inMn, inSc);
+
+                        Waktu plgSC = new Waktu();
+                        plgSC.setWaktu(outHr, outMn, outSc);
+
+                        pegawai = new Pegawai();
+                        pegawai.setClass(nama, alamat, nip, gol, dtgSC, plgSC);
+                        break;
+                }
+            }
+
+            if (pegawai != null && dataPegawai.tambahPegawai(pegawai)) {
+                refreshOutput();
+                jDialog1.dispose();
+            } else {
+                JOptionPane.showMessageDialog(jDialog1, "Kapasitas penyimpanan pegawai sudah penuh!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(jDialog1, ex.getMessage(), "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_BtnAdd2ActionPerformed
 
     private void PilihMethodActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PilihMethodActionPerformed

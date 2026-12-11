@@ -17,6 +17,7 @@ public class MainFrame extends javax.swing.JFrame {
      */
     public MainFrame() {
         initComponents();
+        parkirPanel1.setDataPegawai(gajiPanel2.getDataPegawai());
     }
 
     /**
