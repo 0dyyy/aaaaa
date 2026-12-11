@@ -56,33 +56,6 @@ public class Pegawai extends Person {
         this.plg = plg;
     }
 
-    public boolean inputClassGUI(Component parent) {
-        String inNip = FormatUtil.promptNonEmpty(parent, "Input Pegawai", "Masukkan NIP pegawai:");
-        if (inNip == null) return false;
-
-        if (!super.inputPersonGUI(parent)) return false;
-
-        String[] pilihanGol = {"1", "2", "3", "4"};
-        Object selected = JOptionPane.showInputDialog(
-                parent,
-                "Pilih Golongan Pegawai:\n"
-                + "1: Gaji 150 rb | Lembur 50.000/jam\n"
-                + "2: Gaji 200 rb | Lembur 75.000/jam\n"
-                + "3: Gaji 400 rb | Lembur 150.000/jam\n"
-                + "4: Gaji 500 rb | Lembur 200.000/jam",
-                "Golongan Pegawai",
-                JOptionPane.QUESTION_MESSAGE,
-                null,
-                pilihanGol,
-                pilihanGol[0]
-        );
-        if (selected == null) return false;
-
-        this.nip = inNip;
-        this.gol = Integer.parseInt(selected.toString());
-        return true;
-    }
-
     public String getNip() {
         return this.nip;
     }

@@ -425,75 +425,61 @@ public class GajiPanel extends javax.swing.JPanel {
         Pegawai pegawai = null;
 
         try {
-            if ("Input Dalam".equals(method)) {
-                pegawai = new Pegawai();
-                if (!pegawai.inputClassGUI(jDialog1)) return;
+            String nip = FldNip.getText().trim();
+            String nama = FldNama.getText().trim();
+            String alamat = FldAlmt.getText().trim();
 
-                Waktu dtg = new Waktu();
-                if (!dtg.inputGUI(jDialog1, "Waktu Datang")) return;
+            if (nip.isEmpty() || nama.isEmpty() || alamat.isEmpty()) {
+                throw new IllegalArgumentException("NIP, Nama, dan Alamat tidak boleh kosong!");
+            }
 
-                Waktu plg = new Waktu();
-                if (!plg.inputGUI(jDialog1, "Waktu Pulang")) return;
+            int gol = Integer.parseInt(String.valueOf(PilihGol.getSelectedItem()));
+            int inHr = FormatUtil.parseRange(FldInHr.getText(), "Jam Datang", 0, 23);
+            int inMn = FormatUtil.parseRange(FldInMn.getText(), "Menit Datang", 0, 59);
+            int inSc = FormatUtil.parseRange(FldInSc.getText(), "Detik Datang", 0, 59);
 
-                pegawai.setDtg(dtg);
-                pegawai.setPlg(plg);
-            } else {
-                String nip = FldNip.getText().trim();
-                String nama = FldNama.getText().trim();
-                String alamat = FldAlmt.getText().trim();
+            int outHr = FormatUtil.parseRange(FldOutHr.getText(), "Jam Pulang", 0, 23);
+            int outMn = FormatUtil.parseRange(FldOutMn.getText(), "Menit Pulang", 0, 59);
+            int outSc = FormatUtil.parseRange(FldOutSc.getText(), "Detik Pulang", 0, 59);
 
-                if (nip.isEmpty() || nama.isEmpty() || alamat.isEmpty()) {
-                    throw new IllegalArgumentException("NIP, Nama, dan Alamat tidak boleh kosong!");
-                }
+            switch (method) {
+                case "Constructor":
+                    Waktu dtgC = new Waktu(inHr, inMn, inSc);
+                    Waktu plgC = new Waktu(outHr, outMn, outSc);
+                    pegawai = new Pegawai(nama, alamat, nip, gol, dtgC, plgC);
+                    break;
 
-                int gol = Integer.parseInt(String.valueOf(PilihGol.getSelectedItem()));
-                int inHr = FormatUtil.parseRange(FldInHr.getText(), "Jam Datang", 0, 23);
-                int inMn = FormatUtil.parseRange(FldInMn.getText(), "Menit Datang", 0, 59);
-                int inSc = FormatUtil.parseRange(FldInSc.getText(), "Detik Datang", 0, 59);
+                case "Set Attribute":
+                    pegawai = new Pegawai();
+                    pegawai.setNip(nip);
+                    pegawai.setNama(nama);
+                    pegawai.setAlamat(alamat);
+                    pegawai.setGol(gol);
 
-                int outHr = FormatUtil.parseRange(FldOutHr.getText(), "Jam Pulang", 0, 23);
-                int outMn = FormatUtil.parseRange(FldOutMn.getText(), "Menit Pulang", 0, 59);
-                int outSc = FormatUtil.parseRange(FldOutSc.getText(), "Detik Pulang", 0, 59);
+                    Waktu dtgS = new Waktu();
+                    dtgS.setJam(inHr);
+                    dtgS.setMenit(inMn);
+                    dtgS.setDetik(inSc);
 
-                switch (method) {
-                    case "Constructor":
-                        Waktu dtgC = new Waktu(inHr, inMn, inSc);
-                        Waktu plgC = new Waktu(outHr, outMn, outSc);
-                        pegawai = new Pegawai(nama, alamat, nip, gol, dtgC, plgC);
-                        break;
+                    Waktu plgS = new Waktu();
+                    plgS.setJam(outHr);
+                    plgS.setMenit(outMn);
+                    plgS.setDetik(outSc);
 
-                    case "Set Attribute":
-                        pegawai = new Pegawai();
-                        pegawai.setNip(nip);
-                        pegawai.setNama(nama);
-                        pegawai.setAlamat(alamat);
-                        pegawai.setGol(gol);
+                    pegawai.setDtg(dtgS);
+                    pegawai.setPlg(plgS);
+                    break;
 
-                        Waktu dtgS = new Waktu();
-                        dtgS.setJam(inHr);
-                        dtgS.setMenit(inMn);
-                        dtgS.setDetik(inSc);
+                case "Set Class":
+                    Waktu dtgSC = new Waktu();
+                    dtgSC.setWaktu(inHr, inMn, inSc);
 
-                        Waktu plgS = new Waktu();
-                        plgS.setJam(outHr);
-                        plgS.setMenit(outMn);
-                        plgS.setDetik(outSc);
+                    Waktu plgSC = new Waktu();
+                    plgSC.setWaktu(outHr, outMn, outSc);
 
-                        pegawai.setDtg(dtgS);
-                        pegawai.setPlg(plgS);
-                        break;
-
-                    case "Set Class":
-                        Waktu dtgSC = new Waktu();
-                        dtgSC.setWaktu(inHr, inMn, inSc);
-
-                        Waktu plgSC = new Waktu();
-                        plgSC.setWaktu(outHr, outMn, outSc);
-
-                        pegawai = new Pegawai();
-                        pegawai.setClass(nama, alamat, nip, gol, dtgSC, plgSC);
-                        break;
-                }
+                    pegawai = new Pegawai();
+                    pegawai.setClass(nama, alamat, nip, gol, dtgSC, plgSC);
+                    break;
             }
 
             if (pegawai != null && dataPegawai.tambahPegawai(pegawai)) {

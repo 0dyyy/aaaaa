@@ -45,6 +45,7 @@ public class ParkirPanel extends javax.swing.JPanel {
         FldOutHr.setText("");
         FldOutMn.setText("");
         FldOutSc.setText("");
+        jComboBox1.setSelectedIndex(0);
 
         jDialog1.pack();
         jDialog1.setLocationRelativeTo(this);
@@ -58,24 +59,22 @@ public class ParkirPanel extends javax.swing.JPanel {
             }
 
             String jenis = String.valueOf(PilihJenis.getSelectedItem());
+            String method = String.valueOf(jComboBox1.getSelectedItem());
             String noPolisi = FldNopol.getText().trim();
             if (noPolisi.isEmpty()) {
                 throw new IllegalArgumentException("Nomor polisi tidak boleh kosong!");
             }
 
-            Kendaraan kendaraan;
+            int detail;
             switch (jenis) {
                 case "Mobil":
-                    int pintu = FormatUtil.parseRange(FldFitur.getText(), "Jumlah Pintu", 2, 6);
-                    kendaraan = new Mobil(noPolisi, pintu);
+                    detail = FormatUtil.parseRange(FldFitur.getText(), "Jumlah Pintu", 2, 6);
                     break;
                 case "Motor":
-                    int cc = FormatUtil.parseRange(FldFitur.getText(), "Kapasitas Mesin (cc)", 50, 2500);
-                    kendaraan = new Motor(noPolisi, cc);
+                    detail = FormatUtil.parseRange(FldFitur.getText(), "Kapasitas Mesin (cc)", 50, 2500);
                     break;
                 case "Truk":
-                    int beban = FormatUtil.parseRange(FldFitur.getText(), "Total Beban (kg)", 1, 100000);
-                    kendaraan = new Truk(noPolisi, beban);
+                    detail = FormatUtil.parseRange(FldFitur.getText(), "Total Beban (kg)", 1, 100000);
                     break;
                 default:
                     throw new IllegalArgumentException("Jenis kendaraan tidak valid!");
@@ -88,9 +87,6 @@ public class ParkirPanel extends javax.swing.JPanel {
             int outHr = FormatUtil.parseRange(FldOutHr.getText(), "Jam Keluar", 0, 23);
             int outMn = FormatUtil.parseRange(FldOutMn.getText(), "Menit Keluar", 0, 59);
             int outSc = FormatUtil.parseRange(FldOutSc.getText(), "Detik Keluar", 0, 59);
-
-            Waktu dtg = new Waktu(inHr, inMn, inSc);
-            Waktu plg = new Waktu(outHr, outMn, outSc);
 
             Person person = null;
             if (BtnPegawai.isSelected()) {
@@ -108,16 +104,115 @@ public class ParkirPanel extends javax.swing.JPanel {
                 }
             }
 
+            String namaUmum = null;
+            String alamatUmum = null;
             if (person == null) {
-                Person umum = new Person();
-                if (!umum.inputPersonGUI(jDialog1)) {
+                namaUmum = FormatUtil.promptNonEmpty(jDialog1, "Data Pemilik", "Masukkan nama:");
+                if (namaUmum == null) {
                     return;
                 }
-                person = umum;
+                alamatUmum = FormatUtil.promptNonEmpty(jDialog1, "Data Pemilik", "Masukkan alamat:");
+                if (alamatUmum == null) {
+                    return;
+                }
             }
 
-            ParkirKendaraan parkir = new ParkirKendaraan(dtg, plg, kendaraan, person);
-            if (dataParkir.tambahParkir(parkir)) {
+            Kendaraan kendaraan = null;
+            Waktu dtg;
+            Waktu plg;
+            ParkirKendaraan parkir = null;
+
+            switch (method) {
+                case "Constructor":
+                    switch (jenis) {
+                        case "Mobil":
+                            kendaraan = new Mobil(noPolisi, detail);
+                            break;
+                        case "Motor":
+                            kendaraan = new Motor(noPolisi, detail);
+                            break;
+                        case "Truk":
+                            kendaraan = new Truk(noPolisi, detail);
+                            break;
+                    }
+                    if (person == null) {
+                        person = new Person(namaUmum, alamatUmum);
+                    }
+                    dtg = new Waktu(inHr, inMn, inSc);
+                    plg = new Waktu(outHr, outMn, outSc);
+                    parkir = new ParkirKendaraan(dtg, plg, kendaraan, person);
+                    break;
+
+                case "Set Attribute":
+                    switch (jenis) {
+                        case "Mobil":
+                            Mobil m = new Mobil();
+                            m.setNoPolisi(noPolisi);
+                            m.setJumlahPintu(detail);
+                            kendaraan = m;
+                            break;
+                        case "Motor":
+                            Motor mt = new Motor();
+                            mt.setNoPolisi(noPolisi);
+                            mt.setCc(detail);
+                            kendaraan = mt;
+                            break;
+                        case "Truk":
+                            Truk t = new Truk();
+                            t.setNoPolisi(noPolisi);
+                            t.setTotalBeban(detail);
+                            kendaraan = t;
+                            break;
+                    }
+                    if (person == null) {
+                        person = new Person();
+                        person.setNama(namaUmum);
+                        person.setAlamat(alamatUmum);
+                    }
+                    dtg = new Waktu();
+                    dtg.setJam(inHr);
+                    dtg.setMenit(inMn);
+                    dtg.setDetik(inSc);
+
+                    plg = new Waktu();
+                    plg.setJam(outHr);
+                    plg.setMenit(outMn);
+                    plg.setDetik(outSc);
+
+                    parkir = new ParkirKendaraan();
+                    parkir.setKendaraan(kendaraan);
+                    parkir.setPerson(person);
+                    parkir.setDtg(dtg);
+                    parkir.setPlg(plg);
+                    break;
+
+                case "Set Class":
+                    switch (jenis) {
+                        case "Mobil":
+                            kendaraan = new Mobil(noPolisi, detail);
+                            break;
+                        case "Motor":
+                            kendaraan = new Motor(noPolisi, detail);
+                            break;
+                        case "Truk":
+                            kendaraan = new Truk(noPolisi, detail);
+                            break;
+                    }
+                    if (person == null) {
+                        person = new Person(namaUmum, alamatUmum);
+                    }
+                    dtg = new Waktu();
+                    dtg.setWaktu(inHr, inMn, inSc);
+
+                    plg = new Waktu();
+                    plg.setWaktu(outHr, outMn, outSc);
+
+                    parkir = new ParkirKendaraan();
+                    parkir.setParkirKendaraan(dtg, plg, kendaraan, person);
+                    break;
+            }
+
+            if (parkir != null && dataParkir.tambahParkir(parkir)) {
                 AreaOut.setText(dataParkir.getLaporanString());
                 jDialog1.dispose();
             } else {

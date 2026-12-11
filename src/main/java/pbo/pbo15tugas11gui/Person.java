@@ -24,18 +24,6 @@ public class Person {
         this.alamat = alamat;
     }
 
-    public boolean inputPersonGUI(Component parent) {
-        String n = FormatUtil.promptNonEmpty(parent, "Data Pemilik", "Masukkan nama:");
-        if (n == null) return false;
-
-        String a = FormatUtil.promptNonEmpty(parent, "Data Pemilik", "Masukkan alamat:");
-        if (a == null) return false;
-
-        this.nama = n;
-        this.alamat = a;
-        return true;
-    }
-
     public String getNama() {
         return this.nama;
     }

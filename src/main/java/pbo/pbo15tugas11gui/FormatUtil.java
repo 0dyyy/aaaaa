@@ -43,20 +43,6 @@ public class FormatUtil {
         return val;
     }
 
-    public static Integer promptRange(Component parent, String title, String message, int min, int max) {
-        while (true) {
-            String input = JOptionPane.showInputDialog(parent, message + " (" + min + "-" + max + "):", title, JOptionPane.QUESTION_MESSAGE);
-            if (input == null) {
-                return null;
-            }
-            try {
-                return parseRange(input, title, min, max);
-            } catch (IllegalArgumentException ex) {
-                JOptionPane.showMessageDialog(parent, ex.getMessage(), "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
-            }
-        }
-    }
-
     public static String promptNonEmpty(Component parent, String title, String message) {
         while (true) {
             String input = JOptionPane.showInputDialog(parent, message, title, JOptionPane.QUESTION_MESSAGE);

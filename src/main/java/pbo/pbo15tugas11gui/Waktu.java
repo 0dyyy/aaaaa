@@ -100,23 +100,6 @@ public class Waktu {
         return this.detik;
     }
 
-    public boolean inputGUI(Component parent, String title) {
-        Integer j = FormatUtil.promptRange(parent, title, "Masukkan Jam", 0, 23);
-        if (j == null) return false;
-
-        Integer m = FormatUtil.promptRange(parent, title, "Masukkan Menit", 0, 59);
-        if (m == null) return false;
-
-        Integer d = FormatUtil.promptRange(parent, title, "Masukkan Detik", 0, 59);
-        if (d == null) return false;
-
-        this.hari = 0;
-        this.jam = j;
-        this.menit = m;
-        this.detik = d;
-        return true;
-    }
-
     public int totalDetik() {
         return this.hari * 86400 + this.jam * 3600 + this.menit * 60 + this.detik;
     }
