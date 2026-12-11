@@ -12,7 +12,7 @@ public class PBO15tugas11gui {
 
     public static void main(String[] args) {
         MainFrame mf = new MainFrame();
-        mf.setVisible(true);
         mf.setLocationRelativeTo(null);
+        mf.setVisible(true);
     }
 }

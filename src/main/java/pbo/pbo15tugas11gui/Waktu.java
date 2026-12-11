@@ -9,8 +9,6 @@ package pbo.pbo15tugas11gui;
  * @author radit
  */
 
-import java.awt.Component;
-
 public class Waktu {
 
     private int hari;

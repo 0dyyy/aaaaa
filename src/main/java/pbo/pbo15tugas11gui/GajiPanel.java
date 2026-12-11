@@ -4,7 +4,6 @@
  */
 package pbo.pbo15tugas11gui;
 
-import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 
 /**
@@ -57,6 +56,9 @@ public class GajiPanel extends javax.swing.JPanel {
             FldMax.setText("Rp" + FormatUtil.formatRibuan(dataPegawai.getPegawaiMaxGaji().getGatot()));
             FldMin.setText("Rp" + FormatUtil.formatRibuan(dataPegawai.getPegawaiMinGaji().getGatot()));
         }
+
+        revalidate();
+        repaint();
     }
 
     /**
@@ -109,6 +111,8 @@ public class GajiPanel extends javax.swing.JPanel {
         FldMin = new javax.swing.JTextField();
         LblSort = new javax.swing.JLabel();
 
+        jDialog1.setModal(true);
+
         BtnAdd2.setText("Add");
         BtnAdd2.addActionListener(this::BtnAdd2ActionPerformed);
 
@@ -126,7 +130,7 @@ public class GajiPanel extends javax.swing.JPanel {
         TblGol.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {"1", "150 rb", "50000/jam"},
-                {"2", "200 rb", "70000/jam"},
+                {"2", "200 rb", "75000/jam"},
                 {"3", "400 rb", "150000/jam"},
                 {"4", "500 rb", "200000/jam"}
             },
@@ -138,7 +142,7 @@ public class GajiPanel extends javax.swing.JPanel {
                 java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
-                false, true, false
+                false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {

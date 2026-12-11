@@ -3,6 +3,9 @@
 <Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
   <NonVisualComponents>
     <Container class="javax.swing.JDialog" name="jDialog1">
+      <Properties>
+        <Property name="modal" type="boolean" value="true"/>
+      </Properties>
 
       <Layout>
         <DimensionLayout dim="0">
@@ -244,7 +247,7 @@
                       <Data value="3"/>
                       <Data value="4"/>
                     </Column>
-                    <Column editable="true" title="Gaji Harian" type="java.lang.String">
+                    <Column editable="false" title="Gaji Harian" type="java.lang.String">
                       <Data value="150 rb"/>
                       <Data value="200 rb"/>
                       <Data value="400 rb"/>
@@ -252,7 +255,7 @@
                     </Column>
                     <Column editable="false" title="Tunjangan" type="java.lang.String">
                       <Data value="50000/jam"/>
-                      <Data value="70000/jam"/>
+                      <Data value="75000/jam"/>
                       <Data value="150000/jam"/>
                       <Data value="200000/jam"/>
                     </Column>

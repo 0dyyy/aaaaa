@@ -9,9 +9,6 @@ package pbo.pbo15tugas11gui;
  * @author radit
  */
 
-import java.awt.Component;
-import javax.swing.JOptionPane;
-
 public class Pegawai extends Person {
 
     private String nip;
