@@ -204,7 +204,7 @@ public class ParkirPanel extends javax.swing.JPanel {
                                     .addGroup(jDialog1Layout.createSequentialGroup()
                                         .addGap(12, 12, 12)
                                         .addComponent(LblPlg)))
-                                .addGap(24, 24, 24))
+                                .addGap(58, 58, 58))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jDialog1Layout.createSequentialGroup()
                                 .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(BtnPegawai)

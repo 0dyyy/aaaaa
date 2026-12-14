@@ -409,10 +409,10 @@
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="FldMax" min="-2" pref="65" max="-2" attributes="0"/>
+                          <Component id="FldMax" min="-2" pref="100" max="-2" attributes="0"/>
                           <Group type="102" attributes="0">
-                              <Component id="FldRata" min="-2" pref="65" max="-2" attributes="0"/>
-                              <EmptySpace pref="66" max="32767" attributes="0"/>
+                              <Component id="FldRata" min="-2" pref="100" max="-2" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0"/>
                               <Component id="LblSort" min="-2" max="-2" attributes="0"/>
                           </Group>
                       </Group>
@@ -420,15 +420,14 @@
                   <Group type="102" alignment="0" attributes="0">
                       <Component id="LblMin" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="46" max="-2" attributes="0"/>
-                      <Component id="FldMin" min="-2" pref="65" max="-2" attributes="0"/>
-                      <EmptySpace max="32767" attributes="0"/>
+                      <Component id="FldMin" min="-2" pref="100" max="-2" attributes="0"/>
                   </Group>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                  <Component id="PilihSort" min="-2" max="-2" attributes="0"/>
                   <Component id="BtnDel" alignment="0" max="32767" attributes="0"/>
                   <Component id="BtnAdd1" alignment="0" max="32767" attributes="0"/>
+                  <Component id="PilihSort" alignment="1" max="32767" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
           </Group>
@@ -550,7 +549,7 @@
     </Component>
     <Component class="javax.swing.JLabel" name="LblSort">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Sort"/>
+        <Property name="text" type="java.lang.String" value="Sort:"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JButton" name="BtnDel">
