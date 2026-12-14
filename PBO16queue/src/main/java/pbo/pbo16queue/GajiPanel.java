@@ -440,6 +440,10 @@ public class GajiPanel extends javax.swing.JPanel {
                 throw new IllegalArgumentException("NIP, Nama, dan Alamat tidak boleh kosong!");
             }
 
+            if (dataPegawai.cariPegawai(nip) != null) {
+                throw new IllegalArgumentException("NIP " + nip + " sudah terdaftar!");
+            }
+
             int gol = Integer.parseInt(String.valueOf(PilihGol.getSelectedItem()));
             int inHr = FormatUtil.parseRange(FldInHr.getText(), "Jam Datang", 0, 23);
             int inMn = FormatUtil.parseRange(FldInMn.getText(), "Menit Datang", 0, 59);
