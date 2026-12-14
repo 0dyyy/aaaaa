@@ -107,7 +107,7 @@ public class GajiPanel extends javax.swing.JPanel {
         FldMax = new javax.swing.JTextField();
         FldMin = new javax.swing.JTextField();
         LblSort = new javax.swing.JLabel();
-        BtnAdd3 = new javax.swing.JButton();
+        BtnDel = new javax.swing.JButton();
 
         jDialog1.setModal(true);
 
@@ -337,7 +337,6 @@ public class GajiPanel extends javax.swing.JPanel {
         LblMin.setText("Gaji min:");
 
         PilihSort.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Ascending", "Descending" }));
-        PilihSort.addActionListener(this::PilihSortActionPerformed);
 
         FldRata.setEditable(false);
 
@@ -348,8 +347,8 @@ public class GajiPanel extends javax.swing.JPanel {
 
         LblSort.setText("Sort");
 
-        BtnAdd3.setText("Add Pegawai");
-        BtnAdd3.addActionListener(this::BtnAdd3ActionPerformed);
+        BtnDel.setText("Add Pegawai");
+        BtnDel.addActionListener(this::BtnDelActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -363,12 +362,6 @@ public class GajiPanel extends javax.swing.JPanel {
                 .addGap(27, 27, 27)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(LblMin)
-                        .addGap(46, 46, 46)
-                        .addComponent(FldMin, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(BtnAdd1))
-                    .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(LblRata)
                             .addComponent(LblMax))
@@ -377,16 +370,20 @@ public class GajiPanel extends javax.swing.JPanel {
                             .addComponent(FldMax, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(FldRata, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 74, Short.MAX_VALUE)
-                                .addComponent(LblSort)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(PilihSort, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 77, Short.MAX_VALUE)
+                                .addComponent(LblSort))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(LblMin)
+                        .addGap(46, 46, 46)
+                        .addComponent(FldMin, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(PilihSort, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(BtnAdd1)
+                        .addComponent(BtnDel)))
                 .addGap(15, 15, 15))
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                    .addContainerGap(292, Short.MAX_VALUE)
-                    .addComponent(BtnAdd3)
-                    .addGap(5, 5, 5)))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -403,22 +400,20 @@ public class GajiPanel extends javax.swing.JPanel {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(LblMax)
                             .addComponent(FldMax, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(LblMin)
+                            .addComponent(FldMin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(PilihSort, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(LblSort))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(LblMin)
-                    .addComponent(FldMin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(BtnAdd1))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(BtnAdd1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(BtnDel)
+                        .addGap(1, 1, 1)))
                 .addContainerGap())
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                    .addContainerGap(258, Short.MAX_VALUE)
-                    .addComponent(BtnAdd3)
-                    .addGap(16, 16, 16)))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -513,23 +508,17 @@ public class GajiPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_FldMinActionPerformed
 
-    private void PilihSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PilihSortActionPerformed
-        boolean ascending = "Ascending".equals(PilihSort.getSelectedItem());
-        dataPegawai.urutkanGaji(ascending);
-        refreshOutput();
-    }//GEN-LAST:event_PilihSortActionPerformed
-
-    private void BtnAdd3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAdd3ActionPerformed
+    private void BtnDelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDelActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_BtnAdd3ActionPerformed
+    }//GEN-LAST:event_BtnDelActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextArea AreaOut;
     private javax.swing.JButton BtnAdd1;
     private javax.swing.JButton BtnAdd2;
-    private javax.swing.JButton BtnAdd3;
     private javax.swing.JButton BtnCancel;
+    private javax.swing.JButton BtnDel;
     private javax.swing.JTextField FldAlmt;
     private javax.swing.JTextField FldInHr;
     private javax.swing.JTextField FldInMn;
