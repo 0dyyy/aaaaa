@@ -21,11 +21,6 @@ public class GajiPanel extends javax.swing.JPanel {
     public GajiPanel() {
         initComponents();
         AreaOut.setFont(new Font(Font.MONOSPACED, Font.PLAIN, AreaOut.getFont().getSize()));
-        PilihSort.addActionListener(e -> {
-            boolean ascending = "Ascending".equals(PilihSort.getSelectedItem());
-            dataPegawai.urutkanGaji(ascending);
-            refreshOutput();
-        });
     }
     
     public QueuePegawai getDataPegawai() {
@@ -341,6 +336,7 @@ public class GajiPanel extends javax.swing.JPanel {
         LblMin.setText("Gaji min:");
 
         PilihSort.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Ascending", "Descending" }));
+        PilihSort.addActionListener(this::PilihSortActionPerformed);
 
         FldRata.setEditable(false);
 
@@ -502,6 +498,12 @@ public class GajiPanel extends javax.swing.JPanel {
     private void FldMinActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FldMinActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_FldMinActionPerformed
+
+    private void PilihSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PilihSortActionPerformed
+        boolean ascending = "Ascending".equals(PilihSort.getSelectedItem());
+        dataPegawai.urutkanGaji(ascending);
+        refreshOutput();
+    }//GEN-LAST:event_PilihSortActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

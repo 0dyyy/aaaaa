@@ -8,7 +8,7 @@ package pbo.pbo16queue;
  *
  * @author radit
  */
-public class PBO15tugas11gui {
+public class PBO16queue {
 
     public static void main(String[] args) {
         MainFrame mf = new MainFrame();
