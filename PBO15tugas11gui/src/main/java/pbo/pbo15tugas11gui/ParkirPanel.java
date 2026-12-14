@@ -21,10 +21,6 @@ public class ParkirPanel extends javax.swing.JPanel {
     public ParkirPanel() {
         initComponents();
         AreaOut.setFont(new Font(Font.MONOSPACED, Font.PLAIN, AreaOut.getFont().getSize()));
-        BtnAdd1.addActionListener(e -> openAddDialog());
-        PilihJenis.addActionListener(e -> updateFiturLabel());
-        jButton1.addActionListener(e -> tambahKendaraan());
-        jButton2.addActionListener(e -> jDialog1.dispose());
         updateFiturLabel();
     }
 
@@ -288,8 +284,8 @@ public class ParkirPanel extends javax.swing.JPanel {
         FldOutHr = new javax.swing.JTextField();
         FldOutMn = new javax.swing.JTextField();
         FldOutSc = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        BtnAdd2 = new javax.swing.JButton();
+        BtnCancel = new javax.swing.JButton();
         jComboBox1 = new javax.swing.JComboBox<>();
         LblNama = new javax.swing.JLabel();
         FldNama = new javax.swing.JTextField();
@@ -305,6 +301,7 @@ public class ParkirPanel extends javax.swing.JPanel {
         LblJenis.setText("Jenis:");
 
         PilihJenis.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Mobil", "Motor", "Truk" }));
+        PilihJenis.addActionListener(this::PilihJenisActionPerformed);
 
         LblNopol.setText("NoPol:");
 
@@ -338,9 +335,11 @@ public class ParkirPanel extends javax.swing.JPanel {
 
         LblOutSc.setText("Detik:");
 
-        jButton1.setText("Add");
+        BtnAdd2.setText("Add");
+        BtnAdd2.addActionListener(this::BtnAdd2ActionPerformed);
 
-        jButton2.setText("Cancel");
+        BtnCancel.setText("Cancel");
+        BtnCancel.addActionListener(this::BtnCancelActionPerformed);
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Constructor", "Set Attribute", "Set Class" }));
 
@@ -429,11 +428,11 @@ public class ParkirPanel extends javax.swing.JPanel {
                                             .addComponent(FldNama, javax.swing.GroupLayout.PREFERRED_SIZE, 75, javax.swing.GroupLayout.PREFERRED_SIZE)))))))
                     .addGroup(jDialog1Layout.createSequentialGroup()
                         .addGap(12, 12, 12)
-                        .addComponent(jButton2)
+                        .addComponent(BtnCancel)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton1)))
+                        .addComponent(BtnAdd2)))
                 .addGap(12, 12, 12))
         );
         jDialog1Layout.setVerticalGroup(
@@ -503,9 +502,9 @@ public class ParkirPanel extends javax.swing.JPanel {
                             .addComponent(FldOutSc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton2)
+                    .addComponent(BtnCancel)
                     .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1))
+                    .addComponent(BtnAdd2))
                 .addContainerGap(19, Short.MAX_VALUE))
         );
 
@@ -515,6 +514,7 @@ public class ParkirPanel extends javax.swing.JPanel {
         jScrollPane1.setViewportView(AreaOut);
 
         BtnAdd1.setText("Add Kendaraan");
+        BtnAdd1.addActionListener(this::BtnAdd1ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -555,10 +555,222 @@ public class ParkirPanel extends javax.swing.JPanel {
         FldAlamat.setEditable(false);
     }//GEN-LAST:event_BtnPegawaiActionPerformed
 
+    private void BtnAdd2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAdd2ActionPerformed
+        try {
+            if (!BtnUmum.isSelected() && !BtnPegawai.isSelected()) {
+                throw new IllegalArgumentException("Pilih status pemilik (Umum atau Pegawai) terlebih dahulu!");
+            }
+
+            String jenis = String.valueOf(PilihJenis.getSelectedItem());
+            String method = String.valueOf(jComboBox1.getSelectedItem());
+            String noPolisi = FldNopol.getText().trim();
+            if (noPolisi.isEmpty()) {
+                throw new IllegalArgumentException("Nomor polisi tidak boleh kosong!");
+            }
+
+            int detail;
+            switch (jenis) {
+                case "Mobil":
+                    detail = FormatUtil.parseRange(FldFitur.getText(), "Jumlah Pintu", 2, 6);
+                    break;
+                case "Motor":
+                    detail = FormatUtil.parseRange(FldFitur.getText(), "Kapasitas Mesin (cc)", 50, 2500);
+                    break;
+                case "Truk":
+                    detail = FormatUtil.parseRange(FldFitur.getText(), "Total Beban (kg)", 1, 100000);
+                    break;
+                default:
+                    throw new IllegalArgumentException("Jenis kendaraan tidak valid!");
+            }
+
+            int inHr = FormatUtil.parseRange(FldInHr.getText(), "Jam Masuk", 0, 23);
+            int inMn = FormatUtil.parseRange(FldInMn.getText(), "Menit Masuk", 0, 59);
+            int inSc = FormatUtil.parseRange(FldInSc.getText(), "Detik Masuk", 0, 59);
+
+            int outHr = FormatUtil.parseRange(FldOutHr.getText(), "Jam Keluar", 0, 23);
+            int outMn = FormatUtil.parseRange(FldOutMn.getText(), "Menit Keluar", 0, 59);
+            int outSc = FormatUtil.parseRange(FldOutSc.getText(), "Detik Keluar", 0, 59);
+
+            Person person = null;
+            String namaUmum = null;
+            String alamatUmum = null;
+
+            if (BtnPegawai.isSelected()) {
+                String nip = FldNip.getText().trim();
+                if (nip.isEmpty()) {
+                    throw new IllegalArgumentException("NIP pegawai tidak boleh kosong!");
+                }
+                if (dataPegawai != null) {
+                    person = dataPegawai.cariPegawai(nip);
+                }
+                if (person != null) {
+                    JOptionPane.showMessageDialog(jDialog1, "Pegawai ditemukan: " + person.getNama(), "Info", JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(jDialog1, "NIP tidak ditemukan! Silakan isi Nama & Alamat pemilik pada kolom Umum.", "Info", JOptionPane.WARNING_MESSAGE);
+                    BtnUmum.setSelected(true);
+                    FldNip.setText("");
+                    FldNip.setEditable(false);
+                    FldNama.setEditable(true);
+                    FldAlamat.setEditable(true);
+                    return;
+                }
+            } else {
+                namaUmum = FldNama.getText().trim();
+                alamatUmum = FldAlamat.getText().trim();
+                if (namaUmum.isEmpty() || alamatUmum.isEmpty()) {
+                    throw new IllegalArgumentException("Nama pemilik dan alamat pemilik tidak boleh kosong!");
+                }
+            }
+
+            Kendaraan kendaraan = null;
+            Waktu dtg;
+            Waktu plg;
+            ParkirKendaraan parkir = null;
+
+            switch (method) {
+                case "Constructor":
+                    switch (jenis) {
+                        case "Mobil":
+                            kendaraan = new Mobil(noPolisi, detail);
+                            break;
+                        case "Motor":
+                            kendaraan = new Motor(noPolisi, detail);
+                            break;
+                        case "Truk":
+                            kendaraan = new Truk(noPolisi, detail);
+                            break;
+                    }
+                    if (person == null) {
+                        person = new Person(namaUmum, alamatUmum);
+                    }
+                    dtg = new Waktu(inHr, inMn, inSc);
+                    plg = new Waktu(outHr, outMn, outSc);
+                    parkir = new ParkirKendaraan(dtg, plg, kendaraan, person);
+                    break;
+
+                case "Set Attribute":
+                    switch (jenis) {
+                        case "Mobil":
+                            Mobil m = new Mobil();
+                            m.setNoPolisi(noPolisi);
+                            m.setJumlahPintu(detail);
+                            kendaraan = m;
+                            break;
+                        case "Motor":
+                            Motor mt = new Motor();
+                            mt.setNoPolisi(noPolisi);
+                            mt.setCc(detail);
+                            kendaraan = mt;
+                            break;
+                        case "Truk":
+                            Truk t = new Truk();
+                            t.setNoPolisi(noPolisi);
+                            t.setTotalBeban(detail);
+                            kendaraan = t;
+                            break;
+                    }
+                    if (person == null) {
+                        person = new Person();
+                        person.setNama(namaUmum);
+                        person.setAlamat(alamatUmum);
+                    }
+                    dtg = new Waktu();
+                    dtg.setJam(inHr);
+                    dtg.setMenit(inMn);
+                    dtg.setDetik(inSc);
+
+                    plg = new Waktu();
+                    plg.setJam(outHr);
+                    plg.setMenit(outMn);
+                    plg.setDetik(outSc);
+
+                    parkir = new ParkirKendaraan();
+                    parkir.setKendaraan(kendaraan);
+                    parkir.setPerson(person);
+                    parkir.setDtg(dtg);
+                    parkir.setPlg(plg);
+                    break;
+
+                case "Set Class":
+                    switch (jenis) {
+                        case "Mobil":
+                            kendaraan = new Mobil(noPolisi, detail);
+                            break;
+                        case "Motor":
+                            kendaraan = new Motor(noPolisi, detail);
+                            break;
+                        case "Truk":
+                            kendaraan = new Truk(noPolisi, detail);
+                            break;
+                    }
+                    if (person == null) {
+                        person = new Person(namaUmum, alamatUmum);
+                    }
+                    dtg = new Waktu();
+                    dtg.setWaktu(inHr, inMn, inSc);
+
+                    plg = new Waktu();
+                    plg.setWaktu(outHr, outMn, outSc);
+
+                    parkir = new ParkirKendaraan();
+                    parkir.setParkirKendaraan(dtg, plg, kendaraan, person);
+                    break;
+            }
+
+            if (parkir != null && dataParkir.tambahParkir(parkir)) {
+                AreaOut.setText(dataParkir.getLaporanString());
+                jDialog1.dispose();
+            } else {
+                JOptionPane.showMessageDialog(jDialog1, "Kapasitas penyimpanan parkir sudah penuh!", "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(jDialog1, ex.getMessage(), "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_BtnAdd2ActionPerformed
+
+    private void BtnAdd1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAdd1ActionPerformed
+        if (dataParkir.getJumlahParkir() >= dataParkir.getKapasitas()) {
+            JOptionPane.showMessageDialog(this, "Kapasitas penyimpanan parkir sudah penuh!", "Penuh", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        PilihJenis.setSelectedIndex(0);
+        updateFiturLabel();
+        FldNopol.setText("");
+        buttonGroup1.clearSelection();
+        FldNip.setText("");
+        FldNip.setEditable(false);
+        FldNama.setText("");
+        FldNama.setEditable(false);
+        FldAlamat.setText("");
+        FldAlamat.setEditable(false);
+        FldInHr.setText("");
+        FldInMn.setText("");
+        FldInSc.setText("");
+        FldOutHr.setText("");
+        FldOutMn.setText("");
+        FldOutSc.setText("");
+        jComboBox1.setSelectedIndex(0);
+
+        jDialog1.pack();
+        jDialog1.setLocationRelativeTo(this);
+        jDialog1.setVisible(true);
+    }//GEN-LAST:event_BtnAdd1ActionPerformed
+
+    private void BtnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCancelActionPerformed
+        jDialog1.dispose();
+    }//GEN-LAST:event_BtnCancelActionPerformed
+
+    private void PilihJenisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PilihJenisActionPerformed
+        updateFiturLabel();
+    }//GEN-LAST:event_PilihJenisActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextArea AreaOut;
     private javax.swing.JButton BtnAdd1;
+    private javax.swing.JButton BtnAdd2;
+    private javax.swing.JButton BtnCancel;
     private javax.swing.JRadioButton BtnPegawai;
     private javax.swing.JRadioButton BtnUmum;
     private javax.swing.JTextField FldAlamat;
@@ -588,8 +800,6 @@ public class ParkirPanel extends javax.swing.JPanel {
     private javax.swing.JLabel LblPlg;
     private javax.swing.JComboBox<String> PilihJenis;
     private javax.swing.ButtonGroup buttonGroup1;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JDialog jDialog1;
     private javax.swing.JScrollPane jScrollPane1;

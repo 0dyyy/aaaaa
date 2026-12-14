@@ -21,11 +21,6 @@ public class GajiPanel extends javax.swing.JPanel {
     public GajiPanel() {
         initComponents();
         AreaOut.setFont(new Font(Font.MONOSPACED, Font.PLAIN, AreaOut.getFont().getSize()));
-        PilihSort.addActionListener(e -> {
-            boolean ascending = "Ascending".equals(PilihSort.getSelectedItem());
-            dataPegawai.urutkanGaji(ascending);
-            refreshOutput();
-        });
     }
     
     public ArrayOfPegawai getDataPegawai() {
@@ -341,6 +336,7 @@ public class GajiPanel extends javax.swing.JPanel {
         LblMin.setText("Gaji min:");
 
         PilihSort.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Ascending", "Descending" }));
+        PilihSort.addActionListener(this::PilihSortActionPerformed);
 
         FldRata.setEditable(false);
 
@@ -365,7 +361,7 @@ public class GajiPanel extends javax.swing.JPanel {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(LblMin)
                         .addGap(46, 46, 46)
-                        .addComponent(FldMin, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(FldMin, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(BtnAdd1))
                     .addGroup(layout.createSequentialGroup()
@@ -374,10 +370,10 @@ public class GajiPanel extends javax.swing.JPanel {
                             .addComponent(LblMax))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(FldMax, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(FldMax, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(FldRata, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 74, Short.MAX_VALUE)
+                                .addComponent(FldRata, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(LblSort)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(PilihSort, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -438,6 +434,10 @@ public class GajiPanel extends javax.swing.JPanel {
 
             if (nip.isEmpty() || nama.isEmpty() || alamat.isEmpty()) {
                 throw new IllegalArgumentException("NIP, Nama, dan Alamat tidak boleh kosong!");
+            }
+
+            if (dataPegawai.cariPegawai(nip) != null) {
+                throw new IllegalArgumentException("NIP " + nip + " sudah terdaftar!");
             }
 
             int gol = Integer.parseInt(String.valueOf(PilihGol.getSelectedItem()));
@@ -507,6 +507,12 @@ public class GajiPanel extends javax.swing.JPanel {
     private void FldMinActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_FldMinActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_FldMinActionPerformed
+
+    private void PilihSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PilihSortActionPerformed
+        boolean ascending = "Ascending".equals(PilihSort.getSelectedItem());
+        dataPegawai.urutkanGaji(ascending);
+        refreshOutput();
+    }//GEN-LAST:event_PilihSortActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
