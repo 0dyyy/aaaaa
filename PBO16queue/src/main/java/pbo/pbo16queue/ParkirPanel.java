@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package pbo.pbo15tugas11gui;
+package pbo.pbo16queue;
 
 import javax.swing.JOptionPane;
 import java.awt.Font;
@@ -15,8 +15,8 @@ public class ParkirPanel extends javax.swing.JPanel {
     /**
      * Creates new form ParkirPanel
      */
-    private final ArrayOfParkirKendaraan dataParkir = new ArrayOfParkirKendaraan(100);
-    private ArrayOfPegawai dataPegawai;
+    private final QueueParkir dataParkir = new QueueParkir();
+    private QueuePegawai dataPegawai;
     
     public ParkirPanel() {
         initComponents();
@@ -28,7 +28,7 @@ public class ParkirPanel extends javax.swing.JPanel {
         updateFiturLabel();
     }
 
-    public void setDataPegawai(ArrayOfPegawai dataPegawai) {
+    public void setDataPegawai(QueuePegawai dataPegawai) {
         this.dataPegawai = dataPegawai;
     }
 
@@ -52,11 +52,6 @@ public class ParkirPanel extends javax.swing.JPanel {
     }
 
     private void openAddDialog() {
-        if (dataParkir.getJumlahParkir() >= dataParkir.getKapasitas()) {
-            JOptionPane.showMessageDialog(this, "Kapasitas penyimpanan parkir sudah penuh!", "Penuh", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
         PilihJenis.setSelectedIndex(0);
         updateFiturLabel();
         FldNopol.setText("");
@@ -243,11 +238,10 @@ public class ParkirPanel extends javax.swing.JPanel {
                     break;
             }
 
-            if (parkir != null && dataParkir.tambahParkir(parkir)) {
+            if (parkir != null) {
+                dataParkir.enqueue(parkir);
                 AreaOut.setText(dataParkir.getLaporanString());
                 jDialog1.dispose();
-            } else {
-                JOptionPane.showMessageDialog(jDialog1, "Kapasitas penyimpanan parkir sudah penuh!", "Error", JOptionPane.ERROR_MESSAGE);
             }
         } catch (IllegalArgumentException ex) {
             JOptionPane.showMessageDialog(jDialog1, ex.getMessage(), "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);

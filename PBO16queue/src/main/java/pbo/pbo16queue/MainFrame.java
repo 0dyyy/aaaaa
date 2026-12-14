@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package pbo.pbo15tugas11gui;
+package pbo.pbo16queue;
 
 /**
  *
@@ -30,8 +30,8 @@ public class MainFrame extends javax.swing.JFrame {
     private void initComponents() {
 
         jTabbedPane1 = new javax.swing.JTabbedPane();
-        gajiPanel2 = new pbo.pbo15tugas11gui.GajiPanel();
-        parkirPanel1 = new pbo.pbo15tugas11gui.ParkirPanel();
+        gajiPanel2 = new pbo.pbo16queue.GajiPanel();
+        parkirPanel1 = new pbo.pbo16queue.ParkirPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -78,8 +78,8 @@ public class MainFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private pbo.pbo15tugas11gui.GajiPanel gajiPanel2;
+    private pbo.pbo16queue.GajiPanel gajiPanel2;
     private javax.swing.JTabbedPane jTabbedPane1;
-    private pbo.pbo15tugas11gui.ParkirPanel parkirPanel1;
+    private pbo.pbo16queue.ParkirPanel parkirPanel1;
     // End of variables declaration//GEN-END:variables
 }

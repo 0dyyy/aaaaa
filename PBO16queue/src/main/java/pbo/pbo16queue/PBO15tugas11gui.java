@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
 
-package pbo.pbo15tugas11gui;
+package pbo.pbo16queue;
 
 /**
  *

@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package pbo.pbo15tugas11gui;
+package pbo.pbo16queue;
 
 import javax.swing.JOptionPane;
 import java.awt.Font;
@@ -16,7 +16,7 @@ public class GajiPanel extends javax.swing.JPanel {
     /**
      * Creates new form GajiPanel
      */
-    private final ArrayOfPegawai dataPegawai = new ArrayOfPegawai(100);
+    private final QueuePegawai dataPegawai = new QueuePegawai();
     
     public GajiPanel() {
         initComponents();
@@ -28,7 +28,7 @@ public class GajiPanel extends javax.swing.JPanel {
         });
     }
     
-    public ArrayOfPegawai getDataPegawai() {
+    public QueuePegawai getDataPegawai() {
         return dataPegawai;
     }
 
@@ -413,10 +413,6 @@ public class GajiPanel extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnAdd1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAdd1ActionPerformed
-        if (dataPegawai.getJumlahPegawai() >= dataPegawai.getKapasitas()) {
-            JOptionPane.showMessageDialog(this, "Kapasitas penyimpanan pegawai sudah penuh!", "Penuh", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
         clearDialogFields();
         jDialog1.pack();
         jDialog1.setLocationRelativeTo(this);
@@ -489,11 +485,10 @@ public class GajiPanel extends javax.swing.JPanel {
                     break;
             }
 
-            if (pegawai != null && dataPegawai.tambahPegawai(pegawai)) {
+            if (pegawai != null) {
+                dataPegawai.enqueue(pegawai);
                 refreshOutput();
                 jDialog1.dispose();
-            } else {
-                JOptionPane.showMessageDialog(jDialog1, "Kapasitas penyimpanan pegawai sudah penuh!", "Error", JOptionPane.ERROR_MESSAGE);
             }
         } catch (IllegalArgumentException ex) {
             JOptionPane.showMessageDialog(jDialog1, ex.getMessage(), "Input Tidak Valid", JOptionPane.ERROR_MESSAGE);
