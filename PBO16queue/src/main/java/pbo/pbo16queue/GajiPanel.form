@@ -412,7 +412,7 @@
                           <Component id="FldMax" min="-2" pref="65" max="-2" attributes="0"/>
                           <Group type="102" attributes="0">
                               <Component id="FldRata" min="-2" pref="65" max="-2" attributes="0"/>
-                              <EmptySpace pref="77" max="32767" attributes="0"/>
+                              <EmptySpace pref="66" max="32767" attributes="0"/>
                               <Component id="LblSort" min="-2" max="-2" attributes="0"/>
                           </Group>
                       </Group>
@@ -425,12 +425,10 @@
                   </Group>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="1" attributes="0">
+              <Group type="103" groupAlignment="1" max="-2" attributes="0">
                   <Component id="PilihSort" min="-2" max="-2" attributes="0"/>
-                  <Group type="103" groupAlignment="0" attributes="0">
-                      <Component id="BtnAdd1" alignment="0" min="-2" max="-2" attributes="0"/>
-                      <Component id="BtnDel" alignment="0" min="-2" max="-2" attributes="0"/>
-                  </Group>
+                  <Component id="BtnDel" alignment="0" max="32767" attributes="0"/>
+                  <Component id="BtnAdd1" alignment="0" max="32767" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
           </Group>
@@ -525,6 +523,9 @@
           </StringArray>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="PilihSortActionPerformed"/>
+      </Events>
       <AuxValues>
         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
       </AuxValues>
@@ -554,7 +555,7 @@
     </Component>
     <Component class="javax.swing.JButton" name="BtnDel">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Add Pegawai"/>
+        <Property name="text" type="java.lang.String" value="Delete Pegawai"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BtnDelActionPerformed"/>

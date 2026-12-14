@@ -337,6 +337,7 @@ public class GajiPanel extends javax.swing.JPanel {
         LblMin.setText("Gaji min:");
 
         PilihSort.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Ascending", "Descending" }));
+        PilihSort.addActionListener(this::PilihSortActionPerformed);
 
         FldRata.setEditable(false);
 
@@ -347,7 +348,7 @@ public class GajiPanel extends javax.swing.JPanel {
 
         LblSort.setText("Sort");
 
-        BtnDel.setText("Add Pegawai");
+        BtnDel.setText("Delete Pegawai");
         BtnDel.addActionListener(this::BtnDelActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -370,7 +371,7 @@ public class GajiPanel extends javax.swing.JPanel {
                             .addComponent(FldMax, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(FldRata, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 77, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 66, Short.MAX_VALUE)
                                 .addComponent(LblSort))))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(LblMin)
@@ -378,11 +379,10 @@ public class GajiPanel extends javax.swing.JPanel {
                         .addComponent(FldMin, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addComponent(PilihSort, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(BtnAdd1)
-                        .addComponent(BtnDel)))
+                    .addComponent(BtnDel, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(BtnAdd1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(15, 15, 15))
         );
         layout.setVerticalGroup(
@@ -509,8 +509,23 @@ public class GajiPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_FldMinActionPerformed
 
     private void BtnDelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDelActionPerformed
-        // TODO add your handling code here:
+        Pegawai keluar = dataPegawai.dequeue();
+        if (keluar == null) {
+            JOptionPane.showMessageDialog(this, "Antrean pegawai masih kosong!", "Info", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        refreshOutput();
+        JOptionPane.showMessageDialog(this,
+                "Pegawai dihapus (dequeue): " + keluar.getNip() + " - " + keluar.getNama(),
+                "Delete Pegawai",
+                JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_BtnDelActionPerformed
+
+    private void PilihSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PilihSortActionPerformed
+        boolean ascending = "Ascending".equals(PilihSort.getSelectedItem());
+        dataPegawai.urutkanGaji(ascending);
+        refreshOutput();
+    }//GEN-LAST:event_PilihSortActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
