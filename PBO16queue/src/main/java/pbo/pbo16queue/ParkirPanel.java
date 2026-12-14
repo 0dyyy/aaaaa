@@ -360,7 +360,17 @@ public class ParkirPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_BtnPegawaiActionPerformed
 
     private void BtnDelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDelActionPerformed
-        // TODO add your handling code here:
+        ParkirKendaraan keluar = dataParkir.dequeue();
+        if (keluar == null) {
+            JOptionPane.showMessageDialog(this, "Antrean parkir masih kosong!", "Info", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        AreaOut.setText(dataParkir.getLaporanString());
+        JOptionPane.showMessageDialog(this,
+                "Kendaraan keluar (dequeue): " + keluar.getKendaraan().getNoPolisi()
+                + " (" + keluar.getPerson().getNama() + ")",
+                "Delete Kendaraan",
+                JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_BtnDelActionPerformed
 
     private void BtnAdd2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAdd2ActionPerformed
