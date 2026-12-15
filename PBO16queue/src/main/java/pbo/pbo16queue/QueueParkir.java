@@ -40,6 +40,26 @@ public class QueueParkir {
         return this.jumlahParkir;
     }
 
+    public void setJumlahParkir(int jumlahParkir) {
+        this.jumlahParkir = jumlahParkir;
+    }
+
+    public Node getFront() {
+        return front;
+    }
+
+    public void setFront(Node front) {
+        this.front = front;
+    }
+
+    public Node getRear() {
+        return rear;
+    }
+
+    public void setRear(Node rear) {
+        this.rear = rear;
+    }
+
     public void enqueue(ParkirKendaraan parkir) {
         Node newNode = new Node(parkir);
         if (isEmpty()) {

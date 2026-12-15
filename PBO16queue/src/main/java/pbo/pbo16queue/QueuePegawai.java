@@ -40,6 +40,28 @@ public class QueuePegawai {
         return this.jumlahPegawai;
     }
 
+    public void setJumlahPegawai(int jumlahPegawai) {
+        this.jumlahPegawai = jumlahPegawai;
+    }
+
+    public Node getFront() {
+        return front;
+    }
+
+    public void setFront(Node front) {
+        this.front = front;
+    }
+
+    public Node getRear() {
+        return rear;
+    }
+
+    public void setRear(Node rear) {
+        this.rear = rear;
+    }
+    
+    
+
     public void enqueue(Pegawai pegawai) {
         Node newNode = new Node(pegawai);
         if (isEmpty()) {
