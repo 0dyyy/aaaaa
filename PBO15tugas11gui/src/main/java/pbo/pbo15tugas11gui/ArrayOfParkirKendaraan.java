@@ -21,6 +21,14 @@ public class ArrayOfParkirKendaraan {
         this.jumlahParkir = 0;
     }
 
+    public void setDaftarParkir(ParkirKendaraan[] daftarParkir) {
+        this.daftarParkir = daftarParkir;
+    }
+
+    public void setJumlahParkir(int jumlahParkir) {
+        this.jumlahParkir = jumlahParkir;
+    }
+
     public int getJumlahParkir() {
         return this.jumlahParkir;
     }

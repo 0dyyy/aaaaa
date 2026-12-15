@@ -21,6 +21,14 @@ public class ArrayOfPegawai {
         this.jumlahPegawai = 0;
     }
 
+    public void setDaftarPegawai(Pegawai[] daftarPegawai) {
+        this.daftarPegawai = daftarPegawai;
+    }
+
+    public void setJumlahPegawai(int jumlahPegawai) {
+        this.jumlahPegawai = jumlahPegawai;
+    }
+
     public int getJumlahPegawai() {
         return this.jumlahPegawai;
     }
