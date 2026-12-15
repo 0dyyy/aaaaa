@@ -34,6 +34,7 @@ public class MainFrame extends javax.swing.JFrame {
         parkirPanel1 = new pbo.pbo15tugas11gui.ParkirPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Gaji Parkir");
 
         jTabbedPane1.addTab("Gaji", gajiPanel2);
         jTabbedPane1.addTab("Parkir", parkirPanel1);

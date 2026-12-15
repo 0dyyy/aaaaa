@@ -296,6 +296,7 @@ public class ParkirPanel extends javax.swing.JPanel {
         AreaOut = new javax.swing.JTextArea();
         BtnAdd1 = new javax.swing.JButton();
 
+        jDialog1.setTitle("Add Kendaraan");
         jDialog1.setModal(true);
 
         LblJenis.setText("Jenis:");
@@ -435,6 +436,9 @@ public class ParkirPanel extends javax.swing.JPanel {
                         .addComponent(BtnAdd2)))
                 .addGap(12, 12, 12))
         );
+
+        jDialog1Layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {LblInHr, LblInMn, LblInSc});
+
         jDialog1Layout.setVerticalGroup(
             jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jDialog1Layout.createSequentialGroup()
@@ -488,7 +492,7 @@ public class ParkirPanel extends javax.swing.JPanel {
                                 .addComponent(FldInSc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jDialog1Layout.createSequentialGroup()
                         .addComponent(LblPlg)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGap(20, 20, 20)
                         .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(FldOutHr, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(LblOutHr))
