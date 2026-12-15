@@ -97,6 +97,7 @@ public class ParkirPanel extends javax.swing.JPanel {
         BtnDel = new javax.swing.JButton();
         BtnAdd1 = new javax.swing.JButton();
 
+        jDialog1.setTitle("Add Kendaraan");
         jDialog1.setModal(true);
 
         LblJenis.setText("Jenis:");
@@ -308,6 +309,8 @@ public class ParkirPanel extends javax.swing.JPanel {
                     .addComponent(BtnAdd2))
                 .addContainerGap(19, Short.MAX_VALUE))
         );
+
+        setToolTipText("");
 
         AreaOut.setEditable(false);
         AreaOut.setColumns(20);

@@ -37,6 +37,7 @@ public class MainFrame extends javax.swing.JFrame {
         parkirPanel1 = new pbo.pbo16queue.ParkirPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Gaji Parir Queue");
 
         jTabbedPane1.addTab("Gaji", gajiPanel2);
         jTabbedPane1.addTab("Parkir", parkirPanel1);

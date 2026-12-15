@@ -112,6 +112,7 @@ public class GajiPanel extends javax.swing.JPanel {
         LblSort = new javax.swing.JLabel();
         BtnDel = new javax.swing.JButton();
 
+        jDialog1.setTitle("Add Pegawai");
         jDialog1.setModal(true);
 
         BtnAdd2.setText("Add");
@@ -217,7 +218,6 @@ public class GajiPanel extends javax.swing.JPanel {
                                 .addComponent(LblAlmt)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(FldAlmt, javax.swing.GroupLayout.DEFAULT_SIZE, 75, Short.MAX_VALUE)))
-                        .addGap(18, 18, 18)
                         .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jDialog1Layout.createSequentialGroup()
                                 .addGap(0, 0, Short.MAX_VALUE)
@@ -238,7 +238,7 @@ public class GajiPanel extends javax.swing.JPanel {
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addComponent(BtnCancel))
                                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(0, 14, Short.MAX_VALUE))))
+                                .addGap(0, 32, Short.MAX_VALUE))))
                     .addGroup(jDialog1Layout.createSequentialGroup()
                         .addGap(1, 1, 1)
                         .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -314,7 +314,6 @@ public class GajiPanel extends javax.swing.JPanel {
                         .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(LblInSc)
                             .addComponent(FldInSc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(18, 18, 18)
                 .addGroup(jDialog1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(LblMthd)
                     .addComponent(PilihMethod, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
