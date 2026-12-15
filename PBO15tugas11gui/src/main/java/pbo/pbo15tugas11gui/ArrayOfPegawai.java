@@ -1,7 +1,10 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+Nama Program : ArrayOfPegawai.java
+Nama : Farrel Eshan Makara Harahap - Raditya Al Fauzan Wasono. - DAFFA SALMANAUFAL ADHYASTA.
+NPM : 140810250033 - 140810250042 - 140810250057
+Tanggal Buat : 15 Desember 2026
+Deskripsi : Class penampung array objek Pegawai untuk menambah dan mencari pegawai berdasarkan NIP, menghitung rata-rata, gaji maksimum dan minimum, mengurutkan gaji (selection sort), dan membuat laporan gaji.
+*/
 package pbo.pbo15tugas11gui;
 
 /**
@@ -16,6 +19,14 @@ public class ArrayOfPegawai {
     public ArrayOfPegawai(int kapasitas) {
         this.daftarPegawai = new Pegawai[kapasitas];
         this.jumlahPegawai = 0;
+    }
+
+    public void setDaftarPegawai(Pegawai[] daftarPegawai) {
+        this.daftarPegawai = daftarPegawai;
+    }
+
+    public void setJumlahPegawai(int jumlahPegawai) {
+        this.jumlahPegawai = jumlahPegawai;
     }
 
     public int getJumlahPegawai() {

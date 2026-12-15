@@ -1,7 +1,10 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+Nama Program : Motor.java
+Nama : Farrel Eshan Makara Harahap - Raditya Al Fauzan Wasono. - DAFFA SALMANAUFAL ADHYASTA.
+NPM : 140810250033 - 140810250042 - 140810250057
+Tanggal Buat : 15 Desember 2026
+Deskripsi : Class turunan Kendaraan untuk motor dengan atribut kapasitas mesin (cc) dan override method jenis serta detail kendaraan.
+*/
 package pbo.pbo15tugas11gui;
 
 /**

@@ -1,7 +1,10 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+Nama Program : ArrayOfParkirKendaraan.java
+Nama : Farrel Eshan Makara Harahap - Raditya Al Fauzan Wasono. - DAFFA SALMANAUFAL ADHYASTA.
+NPM : 140810250033 - 140810250042 - 140810250057
+Tanggal Buat : 15 Desember 2026
+Deskripsi : Class penampung array objek ParkirKendaraan untuk menambah data parkir dan membuat laporan daftar parkir kendaraan.
+*/
 package pbo.pbo15tugas11gui;
 
 /**
@@ -16,6 +19,14 @@ public class ArrayOfParkirKendaraan {
     public ArrayOfParkirKendaraan(int kapasitas) {
         this.daftarParkir = new ParkirKendaraan[kapasitas];
         this.jumlahParkir = 0;
+    }
+
+    public void setDaftarParkir(ParkirKendaraan[] daftarParkir) {
+        this.daftarParkir = daftarParkir;
+    }
+
+    public void setJumlahParkir(int jumlahParkir) {
+        this.jumlahParkir = jumlahParkir;
     }
 
     public int getJumlahParkir() {

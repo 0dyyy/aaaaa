@@ -1,7 +1,10 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+Nama Program : Pegawai.java
+Nama : Farrel Eshan Makara Harahap - Raditya Al Fauzan Wasono. - DAFFA SALMANAUFAL ADHYASTA.
+NPM : 140810250033 - 140810250042 - 140810250057
+Tanggal Buat : 15 Desember 2026
+Deskripsi : Class turunan Person yang menyimpan NIP, golongan, jam datang dan pulang, serta menghitung lama kerja, gaji harian, lembur, gaji total, dan status pegawai.
+*/
 package pbo.pbo15tugas11gui;
 
 /**
